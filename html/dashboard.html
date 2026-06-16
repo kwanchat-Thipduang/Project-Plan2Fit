@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Plan2Fit</title>
+    <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/CSS/dashboard.css">
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <aside class="sidebar">
+            <div class="sidebar-brand">
+                <span class="logo-plan">PLAN</span><span class="logo-fit">2FIT</span>
+            </div>
+            <nav class="sidebar-menu">
+                <a href="#" class="menu-item active"><i class="fa-solid Nav-icon fa-chart-simple"></i> แดชบอร์ด (Dashboard)</a>
+                <a href="#" class="menu-item"><i class="fa-solid Nav-icon fa-calendar-days"></i> ตารางฝึกซ้อม (Workout Plan)</a>
+                <a href="#" class="menu-item"><i class="fa-solid Nav-icon fa-dumbbell"></i> คลังท่าฝึก (Exercises)</a>
+                <a href="#" class="menu-item"><i class="fa-solid Nav-icon fa-user"></i> โปรไฟล์ (Profile)</a>
+                <a href="#" class="menu-item logout"><i class="fa-solid Nav-icon fa-right-from-bracket"></i> ออกจากระบบ</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <header class="main-header">
+                <div class="welcome-text">
+                    <h1>สวัสดี </h1>
+                </div>
+                <div class="header-widgets">
+                    <div class="streak-badge">
+                        <i class="fa-solid fa-fire text-fire"></i>
+                        <span>🔥 15 วันต่อเนื่อง (Streak)</span>
+                    </div>
+                    <div class="profile-avatar">
+                        <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100&auto=format&fit=crop&q=80" alt="User Profile">
+                    </div>
+                </div>
+            </header>
+
+            <section class="metrics-grid">
+                <div class="metric-card">
+                    <div class="metric-icon bg-orange"><i class="fa-solid fa-dumbbell"></i></div>
+                    <div class="metric-info">
+                        <h3>โปรแกรมวันนี้</h3>
+                        <p class="metric-value">Push Day</p>
+                        <span class="metric-sub">ตารางแบบ Push/Pull/Legs</span>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-red"><i class="fa-solid fa-fire-fluid"></i></div>
+                    <div class="metric-info">
+                        <h3>เผาผลาญแคลอรี</h3>
+                        <p class="metric-value">420 <span class="unit">/ 600 kcal</span></p>
+                        <div class="progress-bar-container">
+                            <div class="progress-bar" style="width: 70%;"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card">
+                    <div class="metric-icon bg-green"><i class="fa-solid fa-clock"></i></div>
+                    <div class="metric-info">
+                        <h3>เวลาฝึกซ้อมรวม</h3>
+                        <p class="metric-value">45 <span class="unit">นาที</span></p>
+                        <span class="metric-sub">เป้าหมายสัปดาห์นี้ 180 นาที</span>
+                    </div>
+                </div>
+            </section>
+
+            <div class="content-layout">
+                <div class="left-column">
+                    <div class="card workout-list-card">
+                        <div class="card-header">
+                            <h2><i class="fa-solid fa-list-check text-orange"></i> ท่าฝึกประจำวันนี้</h2>
+                            <span class="badge-status">Algorithm จัดให้</span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="exercise-table">
+                                <thead>
+                                    <tr>
+                                        <th>ท่าออกกำลังกาย</th>
+                                        <th>จำนวนเซ็ต</th>
+                                        <th>จำนวนครั้ง</th>
+                                        <th>การจัดการ</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="exercise-name">
+                                            <strong>Incline Dumbbell Press</strong>
+                                            <span>อกส่วนบน / Dumbbell</span>
+                                        </td>
+                                        <td>4 เซ็ต</td>
+                                        <td>10-12 ครั้ง</td>
+                                        <td><button class="btn-swap"><i class="fa-solid fa-arrows-rotate"></i> สลับท่าฝึก</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="exercise-name">
+                                            <strong>Overhead Press (OHP)</strong>
+                                            <span>ไหล่รวม / Barbell</span>
+                                        </td>
+                                        <td>3 เซ็ต</td>
+                                        <td>8-10 ครั้ง</td>
+                                        <td><button class="btn-swap"><i class="fa-solid fa-arrows-rotate"></i> สลับท่าฝึก</button></td>
+                                    </tr>
+                                    <tr>
+                                        <td class="exercise-name">
+                                            <strong>Triceps Pushdown</strong>
+                                            <span>หลังแขน / Cable</span>
+                                        </td>
+                                        <td>3 เซ็ต</td>
+                                        <td>12-15 ครั้ง</td>
+                                        <td><button class="btn-swap"><i class="fa-solid fa-arrows-rotate"></i> สลับท่าฝึก</button></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer">
+                            <button class="btn-complete-workout"><i class="fa-solid fa-check-double"></i> บันทึกเสร็จสิ้นการฝึกซ้อม</button>
+                        </div>
+                    </div>
+                </div>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+</body>
+</html>

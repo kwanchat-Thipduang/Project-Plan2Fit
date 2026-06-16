@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ | Plan2Fit</title>
+    <link rel="stylesheet" href="/CSS/login.css">
+</head>
+<body>
+    <div class="login-card">
+        <div class="brand-section">
+            <div class="brand-logo">
+                <span class="text-black">PLAN</span><span class="text-red">2FIT</span>
+            </div>
+        </div>
+        <form action="#" method="POST">
+            <div class="form-group">
+                <label for="email">อีเมล / ชื่อผู้ใช้</label>
+                <div class="input-wrapper">
+                    <input type="email" id="email" class="form-control" placeholder="อีเมล/ชื่อผู้ใช้" required>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="password">รหัสผ่าน</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password" class="form-control" placeholder="รหัสผ่าน" required>
+                </div>
+            </div>
+            
+            <div class="form-options">
+                <label class="remember-me">
+                    <input type="checkbox" id="remember">
+                    <span>จดจำฉันไว้ (Remember me)</span>
+                </label>
+                <a href="#" class="forgot-pass">ลืมรหัสผ่าน?</a>
+            </div>
+            
+            <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
+        </form>
+        
+        <div class="register-section">
+           <span id="no-account-text">ยังไม่มีบัญชีผู้ใช้?</span> <a href="#" id="register-link">สมัครสมาชิกใหม่</a>
+            <div class="lang-toggle">
+                <span class="active" style="cursor: pointer;">TH</span>
+                <span>|</span>
+                <span style="cursor: pointer;">EN</span>
+            </div>
+        </div>
+    </div>
+    <script>
+        const thBtn = document.querySelector('.lang-toggle span:nth-child(1)');
+        const enBtn = document.querySelector('.lang-toggle span:nth-child(3)');
+
+
+        const texts = {
+            TH: {
+                title: 'เข้าสู่ระบบ | Plan2Fit',
+                emailLabel: 'อีเมล / ชื่อผู้ใช้',
+                emailPlaceholder: 'อีเมล/ชื่อผู้ใช้',
+                passwordLabel: 'รหัสผ่าน',
+                passwordPlaceholder: 'รหัสผ่าน',
+                remember: 'จดจำฉันไว้',
+                forgot: 'ลืมรหัสผ่าน?',
+                signin: 'เข้าสู่ระบบ',
+                noAccount: 'ยังไม่มีบัญชีผู้ใช้?',
+                register: 'สมัครสมาชิกใหม่'
+            },
+            EN: {
+                title: 'Login | Plan2Fit',
+                emailLabel: 'Email / Username',
+                emailPlaceholder: 'Email/Username',
+                passwordLabel: 'Password',
+                passwordPlaceholder: 'Password',
+                remember: 'Remember me',
+                forgot: 'Forgot Password?',
+                signin: 'Sign in',
+                noAccount: "Don't have an account?",
+                register: 'Register here'
+            }
+        };
+
+        // ฟังก์ชันสลับภาษา
+        function switchLanguage(lang) {
+            document.title = texts[lang].title;
+            document.querySelector('label[for="email"]').innerText = texts[lang].emailLabel;
+            document.getElementById('email').placeholder = texts[lang].emailPlaceholder;
+            document.querySelector('label[for="password"]').innerText = texts[lang].passwordLabel;
+            document.getElementById('password').placeholder = texts[lang].passwordPlaceholder;
+            document.querySelector('.remember-me span').innerText = texts[lang].remember;
+            document.querySelector('.forgot-pass').innerText = texts[lang].forgot;
+            document.querySelector('.btn-login').innerText = texts[lang].signin;
+            document.getElementById('no-account-text').innerText = texts[lang].noAccount;
+            document.getElementById('register-link').innerText = texts[lang].register;
+
+            // จัดการคลาส active ให้ปุ่ม (ทำตัวหนาเพื่อบอกว่ากำลังเลือกภาษาไหนอยู่)
+            if(lang === 'TH') {
+                thBtn.classList.add('active');
+                enBtn.classList.remove('active');
+                document.documentElement.lang = 'th'; // เปลี่ยน attribute lang ของ html
+            } else {
+                enBtn.classList.add('active');
+                thBtn.classList.remove('active');
+                document.documentElement.lang = 'en'; // เปลี่ยน attribute lang ของ html
+            }
+        }
+
+        // จับเหตุการณ์เมื่อผู้ใช้คลิกเลือกภาษา
+        thBtn.addEventListener('click', () => switchLanguage('TH'));
+        enBtn.addEventListener('click', () => switchLanguage('EN'));
+    </script>
+</body>
+</html>

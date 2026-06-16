@@ -1,0 +1,339 @@
+/* นำเข้าและสไตล์ชีตหลัก */
+:root {
+    --bg-dark: #0f172a;
+    --bg-card: #1e293b;
+    --bg-sidebar: #111827;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --color-orange: #ff5e3a;
+    --color-red: #f0094a;
+    --color-green: #10b981;
+    --border-color: #334155;
+    --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Kanit', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* 1. SIDEBAR STYLING */
+.sidebar {
+    width: 260px;
+    background-color: var(--bg-sidebar);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar-brand {
+    font-size: 26px;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 40px;
+    letter-spacing: 1px;
+}
+
+.sidebar-brand .logo-plan {
+    color: var(--text-main);
+}
+
+.sidebar-brand .logo-fit {
+    color: var(--color-red);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 18px;
+    color: var(--text-muted);
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 400;
+    font-size: 15px;
+    transition: var(--transition);
+}
+
+.menu-item i {
+    margin-right: 12px;
+    width: 20px;
+    font-size: 18px;
+}
+
+.menu-item:hover, .menu-item.active {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+}
+
+.menu-item.active {
+    border-left: 4px solid var(--color-orange);
+    border-radius: 0 12px 12px 0;
+    padding-left: 14px;
+}
+
+.menu-item.logout {
+    margin-top: 50px;
+}
+
+.menu-item.logout:hover {
+    background-color: rgba(240, 9, 74, 0.1);
+    color: #ef4444;
+}
+
+/* 2. MAIN CONTENT STYLING */
+.main-content {
+    flex: 1;
+    padding: 40px;
+    background-color: var(--bg-dark);
+}
+
+/* HEADER SECTION */
+.main-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 20px;
+}
+
+.welcome-text h1 {
+    font-size: 28px;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.welcome-text p {
+    color: var(--text-muted);
+    font-size: 15px;
+}
+
+.header-widgets {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.streak-badge {
+    background-color: var(--bg-card);
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 600;
+    font-size: 14px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.text-fire {
+    color: #f59e0b;
+    margin-right: 6px;
+}
+
+.profile-avatar img {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--color-orange);
+}
+
+/* METRICS GRID ROW */
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 25px;
+    margin-bottom: 35px;
+}
+
+.metric-card {
+    background-color: var(--bg-card);
+    padding: 24px;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    border: 1px solid rgba(255,255,255,0.05);
+}
+
+.metric-icon {
+    width: 55px;
+    height: 55px;
+    border-radius: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 22px;
+    color: #fff;
+}
+
+.bg-orange { background: linear-gradient(135deg, #ff9233, #ff5e3a); }
+.bg-red { background: linear-gradient(135deg, #ff416c, #ff4b2b); }
+.bg-green { background: linear-gradient(135deg, #11998e, #38ef7d); }
+
+.metric-info h3 {
+    font-size: 14px;
+    color: var(--text-muted);
+    font-weight: 400;
+    margin-bottom: 4px;
+}
+
+.metric-value {
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.metric-value .unit {
+    font-size: 13px;
+    color: var(--text-muted);
+    font-weight: 400;
+}
+
+.metric-sub {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+/* PROGRESS BAR */
+.progress-bar-container {
+    width: 120px;
+    height: 6px;
+    background-color: #334155;
+    border-radius: 10px;
+    margin-top: 8px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--text-main);
+    border-radius: 10px;
+}
+
+/* CARDS COMMON DESIGN */
+.card {
+    background-color: var(--bg-card);
+    border-radius: 20px;
+    padding: 25px;
+    border: 1px solid rgba(255,255,255,0.05);
+    margin-bottom: 25px;
+}
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.card-header h2 {
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.badge-status {
+    background-color: rgba(255, 94, 58, 0.15);
+    color: var(--color-orange);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 500;
+}
+
+/* CONTENT LAYOUT SYSTEM */
+.content-layout {
+    display: grid;
+    /* เปลี่ยนจาก 2fr 1fr เป็น 1fr เพื่อให้เต็มหน้าจอ */
+    grid-template-columns: 1fr;
+    gap: 30px;
+}
+
+/* WORKOUT TABLE STYLING */
+.table-responsive {
+    overflow-x: auto;
+}
+
+.exercise-table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.exercise-table th {
+    color: var(--text-muted);
+    font-weight: 400;
+    font-size: 13px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.exercise-table td {
+    padding: 16px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 15px;
+}
+
+.exercise-name strong {
+    display: block;
+    color: var(--text-main);
+}
+
+.exercise-name span {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.btn-swap {
+    background-color: rgba(255,255,255,0.05);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: var(--transition);
+}
+
+.btn-swap:hover {
+    background-color: var(--color-orange);
+    border-color: var(--color-orange);
+}
+
+.btn-complete-workout {
+    width: 100%;
+    background: linear-gradient(45deg, var(--color-orange), var(--color-red));
+    color: #fff;
+    border: none;
+    padding: 14px;
+    border-radius: 12px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(240, 9, 74, 0.2);
+    transition: var(--transition);
+}
+
+.btn-complete-workout:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(240, 9, 74, 0.3);
+}
