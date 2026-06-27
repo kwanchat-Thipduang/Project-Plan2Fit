@@ -13,21 +13,23 @@
                 <span class="text-black">PLAN</span><span class="text-red">2FIT</span>
             </div>
         </div>
-        <form action="#" method="POST">
+        <form action="/login" method="POST">
             <div class="form-group">
                 <label for="email">อีเมล / ชื่อผู้ใช้</label>
                 <div class="input-wrapper">
-                    <input type="email" id="email" class="form-control" placeholder="อีเมล/ชื่อผู้ใช้" required>
+                    <!-- เพิ่ม name="email" -->
+                    <input type="text" id="email" name="email" class="form-control" placeholder="อีเมล/ชื่อผู้ใช้" required>
                 </div>
             </div>
             
             <div class="form-group">
                 <label for="password">รหัสผ่าน</label>
                 <div class="input-wrapper">
-                    <input type="password" id="password" class="form-control" placeholder="รหัสผ่าน" required>
+                    <!-- เพิ่ม name="password" -->
+                    <input type="password" id="password" name="password" class="form-control" placeholder="รหัสผ่าน" required>
                 </div>
             </div>
-            
+            <div id="error-message" class="error-message"></div>
             <div class="form-options">
                 <label class="remember-me">
                     <input type="checkbox" id="remember">
@@ -35,12 +37,12 @@
                 </label>
                 <a href="#" class="forgot-pass">ลืมรหัสผ่าน?</a>
             </div>
-            
             <button type="submit" class="btn-login">เข้าสู่ระบบ</button>
-        </form>
+        </form>        
+       
         
         <div class="register-section">
-           <span id="no-account-text">ยังไม่มีบัญชีผู้ใช้?</span> <a href="#" id="register-link">สมัครสมาชิกใหม่</a>
+           <span id="no-account-text">ยังไม่มีบัญชีผู้ใช้?</span> <a href="signup.html" id="register-link">สมัครสมาชิกใหม่</a>
             <div class="lang-toggle">
                 <span class="active" style="cursor: pointer;">TH</span>
                 <span>|</span>
@@ -108,6 +110,29 @@
         // จับเหตุการณ์เมื่อผู้ใช้คลิกเลือกภาษา
         thBtn.addEventListener('click', () => switchLanguage('TH'));
         enBtn.addEventListener('click', () => switchLanguage('EN'));
+
+        const params = new URLSearchParams(window.location.search);
+
+        if (params.get("error") === "1") {
+            const errorBox = document.getElementById("error-message");
+
+            errorBox.textContent = "ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง";
+
+            // แสดงข้อความ
+            errorBox.style.visibility = "visible";
+            errorBox.style.opacity = "1";
+
+            // ค่อย ๆ จางหาย
+            setTimeout(() => {
+                errorBox.style.opacity = "0";
+
+                // ซ่อนหลัง Fade เสร็จ
+                setTimeout(() => {
+                    errorBox.style.visibility = "hidden";
+                }, 800);
+
+            }, 2500);
+        }        
     </script>
 </body>
 </html>

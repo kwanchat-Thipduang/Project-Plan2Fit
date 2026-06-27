@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up</title>
+
+    <link rel="stylesheet" href="/css/login.css">
+</head>
+<body>
+
+<div class="login-card">
+
+    <div class="brand-section">
+        <div class="brand-logo">
+            <span class="text-black">PLAN</span><span class="text-red">2FIT</span>
+        </div>
+
+        <p class="brand-subtitle">
+            Create your account
+        </p>
+    </div>
+
+    <div id="errorMessage" class="error-message"></div>
+
+    <form id="signupForm">
+
+        <div class="form-group">
+            <label for="fullname">ชื่อ-นามสกุล</label>
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="fullname"
+                    class="form-control"
+                    placeholder="กรอกชื่อ-นามสกุล"
+                    required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="email">อีเมล</label>
+            <div class="input-wrapper">
+                <input
+                    type="email"
+                    id="email"
+                    class="form-control"
+                    placeholder="กรอกอีเมล"
+                    required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="username">ชื่อผู้ใช้</label>
+            <div class="input-wrapper">
+                <input
+                    type="text"
+                    id="username"
+                    class="form-control"
+                    placeholder="กรอกชื่อผู้ใช้"
+                    required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="password">รหัสผ่าน</label>
+            <div class="input-wrapper">
+                <input
+                    type="password"
+                    id="password"
+                    class="form-control"
+                    placeholder="กรอกรหัสผ่าน"
+                    required>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="confirmPassword">ยืนยันรหัสผ่าน</label>
+            <div class="input-wrapper">
+                <input 
+                    type="password"
+                    id="confirmPassword"
+                    class="form-control"
+                    placeholder="ยืนยันรหัสผ่าน"
+                    required>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-login">
+            สมัครสมาชิก
+        </button>
+
+    </form>
+
+    <div class="register-section">
+    <span id="have-account-text">มีบัญชีอยู่เเล้ว?</span>
+    <a href="login.html" id="login-link">เข้าสู่ระบบ</a>
+    </div>
+    <div class="lang-toggle">
+        <span class="active" style="cursor: pointer;">TH</span>
+        <span>|</span>
+        <span style="cursor: pointer;">EN</span>
+    </div>
+</div>
+
+<script>
+const thBtn = document.querySelector('.lang-toggle span:nth-child(1)');
+const enBtn = document.querySelector('.lang-toggle span:nth-child(3)');
+
+const texts = {
+    TH: {
+        title: "สมัครสมาชิก | Plan2Fit",
+        subtitle: "สร้างบัญชีผู้ใช้",
+        fullnameLabel: "ชื่อ-นามสกุล",
+        fullnamePlaceholder: "กรอกชื่อ-นามสกุล",
+        emailLabel: "อีเมล",
+        emailPlaceholder: "กรอกอีเมล",
+        usernameLabel: "ชื่อผู้ใช้",
+        usernamePlaceholder: "กรอกชื่อผู้ใช้",
+        passwordLabel: "รหัสผ่าน",
+        passwordPlaceholder: "กรอกรหัสผ่าน",
+        confirmPasswordLabel: "ยืนยันรหัสผ่าน",
+        confirmPasswordPlaceholder: "ยืนยันรหัสผ่าน",
+        signup: "สมัครสมาชิก",
+        haveAccount: "มีบัญชีอยู่แล้ว?",
+        login: "เข้าสู่ระบบ"
+    },
+
+    EN: {
+        title: "Sign Up | Plan2Fit",
+        subtitle: "Create your account",
+        fullnameLabel: "Full Name",
+        fullnamePlaceholder: "Enter your full name",
+        emailLabel: "Email",
+        emailPlaceholder: "Enter your email",
+        usernameLabel: "Username",
+        usernamePlaceholder: " Enter your username",
+        passwordLabel: "Password",
+        passwordPlaceholder: "Create a password",
+        confirmPasswordLabel: "Confirm Password",
+        confirmPasswordPlaceholder: "Confirm your password",
+        signup: "Sign Up",
+        haveAccount: "Already have an account?",
+        login: "Login"
+    }
+};
+
+function switchLanguage(lang){
+
+    document.title = texts[lang].title;
+
+    document.querySelector(".brand-subtitle").innerText =
+        texts[lang].subtitle;
+
+    document.querySelector('label[for="fullname"]').innerText =
+        texts[lang].fullnameLabel;
+    document.getElementById("fullname").placeholder =
+        texts[lang].fullnamePlaceholder;
+
+    document.querySelector('label[for="email"]').innerText =
+        texts[lang].emailLabel;
+    document.getElementById("email").placeholder =
+        texts[lang].emailPlaceholder;
+
+    document.querySelector('label[for="username"]').innerText =
+        texts[lang].usernameLabel;
+    document.getElementById("username").placeholder =
+        texts[lang].usernamePlaceholder;
+
+    document.querySelector('label[for="password"]').innerText =
+        texts[lang].passwordLabel;
+    document.getElementById("password").placeholder =
+        texts[lang].passwordPlaceholder;
+
+    document.querySelector('label[for="confirmPassword"]').innerText =
+        texts[lang].confirmPasswordLabel;
+    document.getElementById("confirmPassword").placeholder =
+        texts[lang].confirmPasswordPlaceholder;
+
+    document.querySelector(".btn-login").innerText =
+        texts[lang].signup;
+
+    document.getElementById("have-account-text").innerText =
+        texts[lang].haveAccount;
+
+    document.getElementById("login-link").innerText =
+        texts[lang].login;
+
+    if(lang === "TH"){
+        thBtn.classList.add("active");
+        enBtn.classList.remove("active");
+        document.documentElement.lang = "th";
+    }else{
+        enBtn.classList.add("active");
+        thBtn.classList.remove("active");
+        document.documentElement.lang = "en";
+    }
+}
+
+thBtn.addEventListener("click", () => switchLanguage("TH"));
+enBtn.addEventListener("click", () => switchLanguage("EN"));
+
+const form = document.getElementById("signupForm");
+const error = document.getElementById("errorMessage");
+
+form.addEventListener("submit", async (e) => {
+
+    e.preventDefault();
+
+    const fullname = document.getElementById("fullname").value;
+    const email = document.getElementById("email").value;
+    const username = document.getElementById("username").value;
+    const password = document.getElementById("password").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    if(password !== confirmPassword){
+
+        error.innerText = "Passwords do not match";
+        error.style.visibility="visible";
+        error.style.opacity="1";
+
+        setTimeout(()=>{
+            error.style.opacity="0";
+            setTimeout(()=>{
+                error.style.visibility="hidden";
+            },800);
+        },2500);
+
+        return;
+    }
+
+    const response = await fetch("/signup",{
+        method:"POST",
+        headers:{
+            "Content-Type":"application/json"
+        },
+        body:JSON.stringify({
+            fullname,
+            email,
+            username,
+            password
+        })
+    });
+
+    const result = await response.json();
+
+    if(result.success){
+        window.location.href="/login.html";
+    }else{
+
+        error.innerText=result.message;
+
+        error.style.visibility="visible";
+        error.style.opacity="1";
+
+        setTimeout(()=>{
+            error.style.opacity="0";
+            setTimeout(()=>{
+                error.style.visibility="hidden";
+            },800);
+        },2500);
+
+    }
+
+});
+</script>
+
+</body>
+</html>
