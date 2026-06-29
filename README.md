@@ -1,35 +1,5 @@
-# ============================================================
 #  Plan2Fit — README
 #  อ่านก่อนเริ่ม! ขั้นตอนติดตั้งและรันโปรเจกต์
-# ============================================================
-
-## โครงสร้างโปรเจกต์
-
-plan2fit/
-├── frontend/               ← React + Vite + Tailwind
-│   └── src/
-│       ├── pages/
-│       │   ├── LoginPage.jsx          ← หน้า Login
-│       │   ├── DashboardPage.jsx      ← หน้าภาพรวม
-│       │   ├── SchedulePage.jsx       ← หน้าตารางออกกำลังกาย
-│       │   └── ScheduleEditorPage.jsx ← หน้าแก้ไขตาราง
-│       ├── components/
-│       │   └── Sidebar.jsx            ← เมนูซ้าย (ใช้ร่วมทุกหน้า)
-│       ├── services/
-│       │   └── api.js                 ← Axios ส่วนกลาง + JWT
-│       └── App.jsx                    ← Routing ทั้งหมด
-│
-└── backend/                ← Node.js + Express
-    ├── routes/
-    │   ├── auth.js         ← /api/auth/login, /register
-    │   ├── dashboard.js    ← /api/dashboard/metrics, /today
-    │   └── schedule.js     ← /api/schedule (CRUD)
-    ├── middleware/
-    │   └── authMiddleware.js ← ตรวจ JWT token
-    ├── prisma/
-    │   └── schema.prisma   ← โครงสร้าง Database ทั้งหมด
-    ├── .env                ← DATABASE_URL + JWT_SECRET
-    └── index.js            ← Server หลัก
 
 ## ขั้นตอนติดตั้ง
 
