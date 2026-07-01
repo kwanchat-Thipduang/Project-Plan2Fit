@@ -16,18 +16,28 @@ export default function RegisterPage() {
   const handleSubmit = async (e) => {
     e.preventDefault()
     setError('')
-    try {
-      await api.post('/auth/register', {
-        ...form,
-        weight: Number(form.weight),
-        height: Number(form.height),
-        age:    Number(form.age),
-      })
-      alert('สมัครสำเร็จ! กรุณา Login')
-      navigate('/login')
-    } catch (err) {
-      setError(err.response?.data?.error || 'เกิดข้อผิดพลาด')
-    }
+    // ใหม่ — สมัครแล้ว login อัตโนมัติ แล้วไป /onboard เลย
+try {
+  await api.post('/auth/register', {
+    ...form,
+    weight: Number(form.weight),
+    height: Number(form.height),
+    age:    Number(form.age),
+  })
+
+  // Login อัตโนมัติหลังสมัครเสร็จ
+  const loginRes = await api.post('/auth/login', {
+    email:    form.email,
+    password: form.password,
+  })
+
+  // เก็บ token แล้วไปหน้ากรอกข้อมูลร่างกาย
+  localStorage.setItem('token', loginRes.data.token)
+  navigate('/onboard')
+
+} catch (err) {
+  setError(err.response?.data?.error || 'เกิดข้อผิดพลาด')
+}
   }
 
   return (

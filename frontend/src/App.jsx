@@ -8,6 +8,7 @@ import DashboardPage       from './pages/DashboardPage'
 import SchedulePage        from './pages/SchedulePage'
 import ScheduleEditorPage  from './pages/ScheduleEditorPage'
 import RegisterPage from './pages/RegisterPage'
+import OnboardingPage from './pages/OnboardingPage'
 
 // ป้องกันหน้าที่ต้อง login ก่อน
 function PrivateRoute({ children }) {
@@ -33,6 +34,9 @@ export default function App() {
         }/>
         <Route path="/schedule/edit" element={
           <PrivateRoute><ScheduleEditorPage /></PrivateRoute>
+        }/>
+        <Route path="/onboard" element={
+          <PrivateRoute><OnboardingPage /></PrivateRoute>
         }/>
 
         {/* Default → login */}

@@ -10,6 +10,7 @@ require('dotenv').config()
 const authRoutes      = require('./routes/auth')
 const dashboardRoutes = require('./routes/dashboard')
 const scheduleRoutes  = require('./routes/schedule')
+const onboardRoutes = require('./routes/onboard')
 
 const app = express()
 
@@ -21,6 +22,7 @@ app.use(express.json())  // แปลง JSON body ให้ใช้งาน�
 app.use('/api/auth',      authRoutes)
 app.use('/api/dashboard', dashboardRoutes)
 app.use('/api/schedule',  scheduleRoutes)
+app.use('/api', onboardRoutes)
 
 // ── Health check ─────────────────────────────────────────────
 app.get('/', (req, res) => {
