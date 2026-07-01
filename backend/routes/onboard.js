@@ -6,7 +6,7 @@
 const express = require('express')
 const { PrismaClient } = require('@prisma/client')
 const authMiddleware = require('../middleware/authMiddleware')
-const { recommend }  = require('../algorithm/index')   // algorithm module
+const { recommend }  = require('../algorithm/algorithm')   // algorithm module
 
 const router = express.Router()
 const prisma = new PrismaClient()
