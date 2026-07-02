@@ -2,16 +2,61 @@
 // LoginPage.jsx
 // หน้า Login ของ Plan2Fit
 // ซ้าย: โลโก้ขาวดำ | ขวา: ฟอร์ม login พื้นดำ
+// รองรับการสลับภาษา ไทย / อังกฤษ
 // ============================================================
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import api from '../services/api'
 
+const translations = {
+  th: {
+    languageLabel: 'ภาษา',
+    title: 'เข้าสู่ระบบ',
+    usernamePlaceholder: 'อีเมลหรือชื่อผู้ใช้',
+    passwordPlaceholder: 'รหัสผ่าน',
+    forgotPassword: 'ลืมรหัสผ่าน?',
+    loading: 'กำลังเข้าสู่ระบบ...',
+    signIn: 'เข้าสู่ระบบ',
+    or: 'หรือ',
+    continueWithGoogle: 'ดำเนินการต่อด้วย',
+    continueWithApple: 'ดำเนินการต่อด้วย',
+    noAccount: 'ยังไม่มีบัญชี?',
+    signUp: 'สมัครสมาชิก',
+    loginError: 'ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง',
+  },
+  en: {
+    languageLabel: 'Language',
+    title: 'Login',
+    usernamePlaceholder: 'Your Email or Username',
+    passwordPlaceholder: 'Your Password',
+    forgotPassword: 'Forgot Password?',
+    loading: 'Signing in...',
+    signIn: 'Sign in',
+    or: 'or',
+    continueWithGoogle: 'Continue With',
+    continueWithApple: 'Continue With',
+    noAccount: "Don't have an account?",
+    signUp: 'Sign up',
+    loginError: 'Invalid username or password',
+  },
+}
+
 export default function LoginPage() {
   const navigate = useNavigate()
-  const [form, setForm]     = useState({ username: '', password: '' })
-  const [error, setError]   = useState('')
+  const [form, setForm] = useState({ username: '', password: '' })
+  const [error, setError] = useState('')
   const [loading, setLoading] = useState(false)
+  const [language, setLanguage] = useState(
+    () => localStorage.getItem('language') || 'th'
+  )
+
+  const t = translations[language]
+
+  const handleLanguageChange = (lang) => {
+    setLanguage(lang)
+    localStorage.setItem('language', lang)
+    setError('')
+  }
 
   // อัปเดต state เมื่อพิมพ์
   const handleChange = (e) =>
@@ -24,14 +69,15 @@ export default function LoginPage() {
     setLoading(true)
     try {
       const res = await api.post('/auth/login', {
-        email:    form.username,
+        email: form.username,
         password: form.password,
+        lang: language,
       })
       // เก็บ JWT token ไว้ใน localStorage
       localStorage.setItem('token', res.data.token)
       navigate('/dashboard')
     } catch (err) {
-      setError('ชื่อผู้ใช้หรือรหัสผ่านไม่ถูกต้อง')
+      setError(err.response?.data?.error || t.loginError)
     } finally {
       setLoading(false)
     }
@@ -48,14 +94,32 @@ export default function LoginPage() {
 
       {/* ── ขวา: ฟอร์ม ── */}
       <div style={styles.right}>
-        <h2 style={styles.title}>Login</h2>
+        <div style={styles.languageBox}>
+          <span style={styles.languageLabel}>{t.languageLabel}</span>
+          <button
+            type="button"
+            style={language === 'th' ? styles.langBtnActive : styles.langBtn}
+            onClick={() => handleLanguageChange('th')}
+          >
+            ไทย
+          </button>
+          <button
+            type="button"
+            style={language === 'en' ? styles.langBtnActive : styles.langBtn}
+            onClick={() => handleLanguageChange('en')}
+          >
+            EN
+          </button>
+        </div>
+
+        <h2 style={styles.title}>{t.title}</h2>
 
         <form onSubmit={handleSubmit} style={styles.form}>
           <input
             style={styles.input}
             type="text"
             name="username"
-            placeholder="Your Username"
+            placeholder={t.usernamePlaceholder}
             value={form.username}
             onChange={handleChange}
             required
@@ -64,43 +128,43 @@ export default function LoginPage() {
             style={styles.input}
             type="password"
             name="password"
-            placeholder="Your Password"
+            placeholder={t.passwordPlaceholder}
             value={form.password}
             onChange={handleChange}
             required
           />
 
           <div style={{ textAlign: 'right', marginBottom: 20 }}>
-            <span style={styles.forgot}>Forgot Password?</span>
+            <span style={styles.forgot}>{t.forgotPassword}</span>
           </div>
 
           {error && <p style={styles.error}>{error}</p>}
 
           <button style={styles.btnGreen} type="submit" disabled={loading}>
-            {loading ? 'กำลังเข้าสู่ระบบ...' : 'Sign in'}
+            {loading ? t.loading : t.signIn}
           </button>
         </form>
 
         <div style={styles.divider}>
           <hr style={styles.line} />
-          <span style={styles.orText}>or</span>
+          <span style={styles.orText}>{t.or}</span>
           <hr style={styles.line} />
         </div>
 
         <button style={styles.btnSocial}>
-          Continue With &nbsp; <b>google</b> &nbsp; 🅖
+          {t.continueWithGoogle} &nbsp; <b>google</b> &nbsp; 🅖
         </button>
         <button style={{ ...styles.btnSocial, marginTop: 12 }}>
-          Continue With &nbsp; <b>apple</b> &nbsp; 
+          {t.continueWithApple} &nbsp; <b>apple</b> &nbsp;
         </button>
 
         <p style={styles.register}>
-          Don't have an account?{' '}
+          {t.noAccount}{' '}
           <span
             style={styles.link}
             onClick={() => navigate('/register')}
           >
-            Sign up
+            {t.signUp}
           </span>
         </p>
       </div>
@@ -124,7 +188,20 @@ const styles = {
   right: {
     flex: 1, background: '#1A1A1A',
     display: 'flex', flexDirection: 'column',
-    justifyContent: 'center', padding: '0 60px',
+    justifyContent: 'center', padding: '0 60px', position: 'relative',
+  },
+  languageBox: {
+    position: 'absolute', top: 24, right: 60,
+    display: 'flex', alignItems: 'center', gap: 8,
+  },
+  languageLabel: { color: '#888', fontSize: 14, marginRight: 4 },
+  langBtn: {
+    background: '#2C2C2C', color: '#888', border: '1px solid #3A3A3A',
+    borderRadius: 999, padding: '6px 12px', cursor: 'pointer', fontWeight: 700,
+  },
+  langBtnActive: {
+    background: '#4CAF50', color: '#000', border: '1px solid #4CAF50',
+    borderRadius: 999, padding: '6px 12px', cursor: 'pointer', fontWeight: 800,
   },
   title: {
     color: '#fff', fontSize: 36, fontWeight: 800, marginBottom: 32,
