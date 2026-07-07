@@ -21,10 +21,10 @@ model User {
   email     String   @unique
   password  String   // bcrypt hash เสมอ ไม่เก็บ plain text
   name      String
-  weight    Float    // กก.
-  height    Float    // ซม.
-  age       Int
-  gender    String   // "male" | "female"
+  weight    Float?    // กก.
+  height    Float?    // ซม.
+  age       Int?
+  gender    String?   // "male" | "female"
   createdAt DateTime @default(now())
 
   // ความสัมพันธ์กับตารางอื่น

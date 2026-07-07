@@ -7,47 +7,40 @@ const translations = {
     languageLabel: 'ภาษา',
     title: 'สมัครสมาชิก',
     fields: {
-      name: 'ชื่อ',
-      email: 'Email',
-      password: 'รหัสผ่าน',
-      weight: 'น้ำหนัก (กก.)',
-      height: 'ส่วนสูง (ซม.)',
-      age: 'อายุ',
+      name:            'ชื่อ',
+      email:           'Email',
+      password:        'รหัสผ่าน',
+      confirmPassword: 'ยืนยันรหัสผ่าน',
     },
-    genderMale: 'ชาย',
-    genderFemale: 'หญิง',
-    submit: 'สมัครสมาชิก',
-    defaultError: 'เกิดข้อผิดพลาด',
-    haveAccount: 'มีบัญชีแล้ว?',
-    login: 'เข้าสู่ระบบ',
+    submit:           'สมัครสมาชิก',
+    defaultError:     'เกิดข้อผิดพลาด',
+    passwordMismatch: 'รหัสผ่านไม่ตรงกัน กรุณาลองใหม่',
+    haveAccount:      'มีบัญชีแล้ว?',
+    login:            'เข้าสู่ระบบ',
   },
   en: {
     languageLabel: 'Language',
     title: 'Register',
     fields: {
-      name: 'Name',
-      email: 'Email',
-      password: 'Password',
-      weight: 'Weight (kg)',
-      height: 'Height (cm)',
-      age: 'Age',
+      name:            'Name',
+      email:           'Email',
+      password:        'Password',
+      confirmPassword: 'Confirm Password',
     },
-    genderMale: 'Male',
-    genderFemale: 'Female',
-    submit: 'Sign up',
-    defaultError: 'Something went wrong',
-    haveAccount: 'Already have an account?',
-    login: 'Login',
+    submit:           'Sign up',
+    defaultError:     'Something went wrong',
+    passwordMismatch: 'Passwords do not match',
+    haveAccount:      'Already have an account?',
+    login:            'Login',
   },
 }
 
 export default function RegisterPage() {
   const navigate = useNavigate()
   const [form, setForm] = useState({
-    email: '', password: '', name: '',
-    weight: '', height: '', age: '', gender: 'male'
+    name: '', email: '', password: '', confirmPassword: ''
   })
-  const [error, setError] = useState('')
+  const [error,    setError]    = useState('')
   const [language, setLanguage] = useState(
     () => localStorage.getItem('language') || 'th'
   )
@@ -67,37 +60,39 @@ export default function RegisterPage() {
     e.preventDefault()
     setError('')
 
+    // ตรวจ password ต้องตรงกัน
+    if (form.password !== form.confirmPassword) {
+      return setError(t.passwordMismatch)
+    }
+
     try {
+      // สมัครสมาชิก (ส่งแค่ name, email, password)
       await api.post('/auth/register', {
-        ...form,
-        weight: Number(form.weight),
-        height: Number(form.height),
-        age: Number(form.age),
-        lang: language,
+        name:     form.name,
+        email:    form.email,
+        password: form.password,
       })
 
       // Login อัตโนมัติหลังสมัครเสร็จ
       const loginRes = await api.post('/auth/login', {
-        email: form.email,
+        email:    form.email,
         password: form.password,
-        lang: language,
       })
 
-      // เก็บ token แล้วไปหน้ากรอกข้อมูลร่างกาย
+      // เก็บ token → ไปกรอกข้อมูลร่างกายที่หน้า Onboard
       localStorage.setItem('token', loginRes.data.token)
       navigate('/onboard')
+
     } catch (err) {
       setError(err.response?.data?.error || t.defaultError)
     }
   }
 
   const fields = [
-    { name: 'name', type: 'text' },
-    { name: 'email', type: 'email' },
-    { name: 'password', type: 'password' },
-    { name: 'weight', type: 'number' },
-    { name: 'height', type: 'number' },
-    { name: 'age', type: 'number' },
+    { name: 'name',            type: 'text'     },
+    { name: 'email',           type: 'email'    },
+    { name: 'password',        type: 'password' },
+    { name: 'confirmPassword', type: 'password' },
   ]
 
   return (
@@ -109,51 +104,65 @@ export default function RegisterPage() {
       </div>
 
       <div style={styles.right}>
+        {/* ── Language Toggle ── */}
         <div style={styles.languageBox}>
           <span style={styles.languageLabel}>{t.languageLabel}</span>
-          <button
-            type="button"
-            style={language === 'th' ? styles.langBtnActive : styles.langBtn}
-            onClick={() => handleLanguageChange('th')}
-          >
-            ไทย
-          </button>
-          <button
-            type="button"
-            style={language === 'en' ? styles.langBtnActive : styles.langBtn}
-            onClick={() => handleLanguageChange('en')}
-          >
-            EN
-          </button>
+          {['th', 'en'].map((lang) => (
+            <button
+              key={lang}
+              type="button"
+              style={language === lang ? styles.langBtnActive : styles.langBtn}
+              onClick={() => handleLanguageChange(lang)}
+            >
+              {lang === 'th' ? 'ไทย' : 'EN'}
+            </button>
+          ))}
         </div>
 
         <h2 style={styles.title}>{t.title}</h2>
-        <form onSubmit={handleSubmit} style={styles.form}>
 
+        <form onSubmit={handleSubmit} style={styles.form}>
           {fields.map((f) => (
-            <input
-              key={f.name}
-              style={styles.input}
-              type={f.type}
-              name={f.name}
-              placeholder={t.fields[f.name]}
-              value={form[f.name]}
-              onChange={handleChange}
-              required
-            />
+            <div key={f.name}>
+              <input
+                style={{
+                  ...styles.input,
+                  // ถ้า confirmPassword ไม่ตรง ขีดเส้นแดง
+                  ...(f.name === 'confirmPassword' &&
+                    form.confirmPassword &&
+                    form.password !== form.confirmPassword
+                      ? { borderColor: '#E53935' }
+                      : {}),
+                  // ถ้าตรงแล้ว ขีดเส้นเขียว
+                  ...(f.name === 'confirmPassword' &&
+                    form.confirmPassword &&
+                    form.password === form.confirmPassword
+                      ? { borderColor: '#4CAF50' }
+                      : {}),
+                }}
+                type={f.type}
+                name={f.name}
+                placeholder={t.fields[f.name]}
+                value={form[f.name]}
+                onChange={handleChange}
+                required
+              />
+              {/* hint ใต้ช่อง confirmPassword */}
+              {f.name === 'confirmPassword' && form.confirmPassword && (
+                <p style={{
+                  fontSize: 12, marginTop: 4,
+                  color: form.password === form.confirmPassword
+                    ? '#4CAF50' : '#E53935'
+                }}>
+                  {form.password === form.confirmPassword
+                    ? '✓ รหัสผ่านตรงกัน'
+                    : '✗ รหัสผ่านไม่ตรงกัน'}
+                </p>
+              )}
+            </div>
           ))}
 
-          <select
-            name="gender"
-            value={form.gender}
-            onChange={handleChange}
-            style={styles.input}
-          >
-            <option value="male">{t.genderMale}</option>
-            <option value="female">{t.genderFemale}</option>
-          </select>
-
-          {error && <p style={{ color: '#E53935', fontSize: 14 }}>{error}</p>}
+          {error && <p style={styles.error}>{error}</p>}
 
           <button style={styles.btnGreen} type="submit">
             {t.submit}
@@ -175,17 +184,18 @@ export default function RegisterPage() {
 }
 
 const styles = {
-  wrapper: { display: 'flex', height: '100vh', fontFamily: 'sans-serif' },
-  left: { flex: 1, background: '#D9D9D9', display: 'flex', alignItems: 'center', justifyContent: 'center' },
-  logo: { fontSize: 48, fontWeight: 900, color: '#000' },
-  right: { flex: 1, background: '#1A1A1A', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 60px', position: 'relative' },
-  languageBox: { position: 'absolute', top: 24, right: 60, display: 'flex', alignItems: 'center', gap: 8 },
-  languageLabel: { color: '#888', fontSize: 14, marginRight: 4 },
-  langBtn: { background: '#2C2C2C', color: '#888', border: '1px solid #3A3A3A', borderRadius: 999, padding: '6px 12px', cursor: 'pointer', fontWeight: 700 },
+  wrapper:       { display: 'flex', height: '100vh', fontFamily: 'sans-serif' },
+  left:          { flex: 1, background: '#D9D9D9', display: 'flex', alignItems: 'center', justifyContent: 'center' },
+  logo:          { fontSize: 48, fontWeight: 900, color: '#000' },
+  right:         { flex: 1, background: '#1A1A1A', display: 'flex', flexDirection: 'column', justifyContent: 'center', padding: '0 60px', position: 'relative' },
+  languageBox:   { position: 'absolute', top: 24, right: 60, display: 'flex', alignItems: 'center', gap: 8 },
+  languageLabel: { color: '#888', fontSize: 14 },
+  langBtn:       { background: '#2C2C2C', color: '#888', border: '1px solid #3A3A3A', borderRadius: 999, padding: '6px 12px', cursor: 'pointer', fontWeight: 700 },
   langBtnActive: { background: '#4CAF50', color: '#000', border: '1px solid #4CAF50', borderRadius: 999, padding: '6px 12px', cursor: 'pointer', fontWeight: 800 },
-  title: { color: '#fff', fontSize: 28, fontWeight: 800, marginBottom: 24 },
-  form: { display: 'flex', flexDirection: 'column', gap: 12 },
-  input: { background: '#2C2C2C', border: '1px solid #3A3A3A', borderRadius: 12, padding: '14px 20px', color: '#fff', fontSize: 15, outline: 'none' },
-  btnGreen: { background: '#4CAF50', color: '#000', fontWeight: 800, fontSize: 16, border: 'none', borderRadius: 30, padding: '14px', cursor: 'pointer', marginTop: 8 },
-  link: { color: '#888', fontSize: 14, marginTop: 20, textAlign: 'center' },
+  title:         { color: '#fff', fontSize: 28, fontWeight: 800, marginBottom: 24 },
+  form:          { display: 'flex', flexDirection: 'column', gap: 12 },
+  input:         { background: '#2C2C2C', border: '1px solid #3A3A3A', borderRadius: 12, padding: '14px 20px', color: '#fff', fontSize: 15, outline: 'none', width: '100%' },
+  btnGreen:      { background: '#4CAF50', color: '#000', fontWeight: 800, fontSize: 16, border: 'none', borderRadius: 30, padding: '14px', cursor: 'pointer', marginTop: 8 },
+  link:          { color: '#888', fontSize: 14, marginTop: 20, textAlign: 'center' },
+  error:         { color: '#E53935', fontSize: 14 },
 }
